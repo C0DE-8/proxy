@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import { Router } from 'express';
-import { requireAuth } from '../middleware/authMiddleware.js';
+import { requireAuth } from '../middleware/auth.middleware.js';
 
 function saveSession(req) {
   return new Promise((resolve, reject) => {

@@ -1,4 +1,4 @@
-import { requestJson } from './httpClient.js'
+import { requestJson } from './http.client.js'
 
 export function getProfile() {
   return requestJson('/profile')

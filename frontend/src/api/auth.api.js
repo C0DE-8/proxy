@@ -1,4 +1,4 @@
-import { requestJson } from './httpClient.js'
+import { requestJson } from './http.client.js'
 
 export function login(username, password) {
   return requestJson('/login', {
