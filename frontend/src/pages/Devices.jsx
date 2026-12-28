@@ -52,7 +52,9 @@ export default function Devices() {
       <div className="refresh">
         <button className="secondary-button" disabled={loading} onClick={refresh}><RefreshCw size={16}/>{loading ? 'Loading…' : error ? 'Retry' : 'Refresh'}</button>
       </div>
-      <AlertMessage>{error}{error && devices && ' Showing the previous results.'}</AlertMessage>
+      {error && (
+        <AlertMessage>{error}{devices && ' Showing the previous results.'}</AlertMessage>
+      )}
       {!devices && loading && <p className="loading" role="status">Loading Site A stations…</p>}
       {devices && <>
         <section className="metric-grid" aria-label="Filter stations by status">
