@@ -3,11 +3,12 @@ import { Activity, CircleCheck, UserPlus, Users } from 'lucide-react'
 import { createWorker, deleteWorker, getWorkers, updateWorker } from '../../api/admin.api.js'
 import AlertMessage from '../../components/common/AlertMessage.jsx'
 import Modal from '../../components/common/Modal.jsx'
-import DashboardLayout from '../../components/layout/DashboardLayout.jsx'
+import WorkerEditor from '../../components/admin/WorkerEditor.jsx'
 import WorkerCreateForm from '../../components/admin/WorkerCreateForm.jsx'
 import WorkerTable from '../../components/admin/WorkerTable.jsx'
 
-function AdminDashboardPage({ user, onOpenProfile, onLogout }) {
+function AdminDashboardPage() {
+  const [loading, setLoading] = useState(true)
   const [workers, setWorkers] = useState([])
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -20,6 +21,7 @@ function AdminDashboardPage({ user, onOpenProfile, onLogout }) {
     getWorkers()
       .then((data) => setWorkers(data.workers))
       .catch((loadError) => setError(loadError.message))
+      .finally(() => setLoading(false))
   }, [])
 
   async function handleCreate(event) {
@@ -72,11 +74,13 @@ function AdminDashboardPage({ user, onOpenProfile, onLogout }) {
     }
   }
 
+  if (loading) return <p role="status" className="loading">Loading workers…</p>
+  const editing = workers.find(worker => worker.id === editingId)
   const activeWorkers = workers.filter((worker) => !worker.disabled).length
-  const seenWorkers = workers.filter((worker) => worker.last_seen_at).length
+  const seenWorkers = workers.filter((worker) => worker.last_login_at).length
 
   return (
-    <DashboardLayout user={user} onOpenProfile={onOpenProfile} onLogout={onLogout}>
+    <>
       <section className="metric-grid" aria-label="Worker summary">
         <article className="metric-card">
           <Users size={22} aria-hidden="true" />
@@ -88,7 +92,7 @@ function AdminDashboardPage({ user, onOpenProfile, onLogout }) {
         </article>
         <article className="metric-card">
           <Activity size={22} aria-hidden="true" />
-          <div><span>Seen recently</span><strong>{seenWorkers}</strong></div>
+          <div><span>Ever signed in</span><strong>{seenWorkers}</strong></div>
         </article>
       </section>
 
@@ -96,7 +100,7 @@ function AdminDashboardPage({ user, onOpenProfile, onLogout }) {
         <div>
           <p className="section-kicker">New account</p>
           <h2>Add a worker</h2>
-          <p>Create credentials for someone who should use the proxy.</p>
+          <p>Create credentials for read-only access to Site A stations.</p>
         </div>
         <WorkerCreateForm
           username={username}
@@ -118,23 +122,26 @@ function AdminDashboardPage({ user, onOpenProfile, onLogout }) {
         </div>
 
         <AlertMessage type="success">{message}</AlertMessage>
-        <AlertMessage>{error}</AlertMessage>
+        <AlertMessage>{!editing && !deleteTarget && error}</AlertMessage>
 
         <WorkerTable
           workers={workers}
-          editingId={editingId}
-          onEdit={setEditingId}
-          onCancel={() => setEditingId(null)}
-          onSave={handleSave}
-          onDelete={setDeleteTarget}
+          onEdit={id => { setError(''); setEditingId(id) }}
+          onDelete={worker => { setError(''); setDeleteTarget(worker) }}
         />
       </section>
+
+      <Modal open={Boolean(editing)} title="Edit worker" onClose={() => setEditingId(null)}>
+        <AlertMessage>{error}</AlertMessage>
+        {editing && <WorkerEditor worker={editing} onSave={handleSave} onCancel={() => setEditingId(null)} />}
+      </Modal>
 
       <Modal
         open={Boolean(deleteTarget)}
         title="Delete worker?"
         onClose={() => setDeleteTarget(null)}
       >
+        <AlertMessage>{error}</AlertMessage>
         <p className="modal-copy">
           This permanently removes {deleteTarget?.username}. Their session will no longer be valid.
         </p>
@@ -147,7 +154,7 @@ function AdminDashboardPage({ user, onOpenProfile, onLogout }) {
           </button>
         </div>
       </Modal>
-    </DashboardLayout>
+    </>
   )
 }
 

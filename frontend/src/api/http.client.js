@@ -9,7 +9,11 @@ export async function requestJson(path, options = {}) {
       },
     })
 
-    const data = await response.json().catch(() => ({}))
+    if (response.status === 401 && !['/login', '/me'].includes(path)) {
+      window.dispatchEvent(new Event('session-ended'))
+    }
+    const data = await response.json().catch(() => null)
+    if (!data) throw new Error('Service unavailable. Please try again.')
 
     if (!response.ok) {
       throw new Error(data.error || 'Request failed.')

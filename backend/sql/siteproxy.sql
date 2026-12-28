@@ -33,13 +33,6 @@ CREATE TABLE `sessions` (
   `data` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `sessions`
---
-
-INSERT INTO `sessions` (`session_id`, `expires`, `data`) VALUES
-('E3E51atRYGOyE7tn5qDTZ33JfpuRrDMg', 1798519495, '{\"cookie\":{\"originalMaxAge\":86400000,\"expires\":\"2026-12-29T04:44:54.925Z\",\"secure\":false,\"httpOnly\":true,\"path\":\"/\",\"sameSite\":\"lax\"},\"user\":{\"id\":1,\"username\":\"admin@admin.com\",\"role\":\"admin\"}}'),
-('NAJ-vk_16icqdD-Mg81Zv7NxpYcoWWER', 1798519452, '{\"cookie\":{\"originalMaxAge\":86400000,\"expires\":\"2026-12-29T04:43:48.549Z\",\"secure\":false,\"httpOnly\":true,\"path\":\"/\",\"sameSite\":\"lax\"},\"user\":{\"id\":1,\"username\":\"admin@admin.com\",\"role\":\"admin\"}}');
 
 -- --------------------------------------------------------
 
@@ -53,16 +46,12 @@ CREATE TABLE `users` (
   `password_hash` varchar(255) NOT NULL,
   `role` enum('admin','worker') NOT NULL DEFAULT 'worker',
   `disabled` tinyint(1) NOT NULL DEFAULT 0,
+  `last_login_at` datetime DEFAULT NULL,
+  `last_seen_at` datetime DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `users`
---
-
-INSERT INTO `users` (`id`, `username`, `password_hash`, `role`, `disabled`, `created_at`, `updated_at`) VALUES
-(1, 'admin@admin.com', '$2b$12$TW0dhkaHy8G34GYuUIADhOfjHSLXaVLqYzBK85uxop08rS6nRqdDK', 'admin', 0, '2026-12-28 04:38:39', '2026-12-28 04:44:12');
 
 --
 -- Indexes for dumped tables

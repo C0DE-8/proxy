@@ -1,5 +1,3 @@
-import WorkerEditor from './WorkerEditor.jsx'
-
 function formatDate(value) {
   if (!value) return 'Never'
   return new Intl.DateTimeFormat(undefined, {
@@ -8,7 +6,7 @@ function formatDate(value) {
   }).format(new Date(value))
 }
 
-function WorkerTable({ workers, editingId, onEdit, onCancel, onSave, onDelete }) {
+function WorkerTable({ workers, onEdit, onDelete }) {
   if (workers.length === 0) {
     return <p className="empty-state">No workers yet.</p>
   }
@@ -51,13 +49,6 @@ function WorkerTable({ workers, editingId, onEdit, onCancel, onSave, onDelete })
         </tbody>
       </table>
 
-      {editingId && (
-        <WorkerEditor
-          worker={workers.find((worker) => worker.id === editingId)}
-          onSave={onSave}
-          onCancel={onCancel}
-        />
-      )}
     </div>
   )
 }

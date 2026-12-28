@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 344" fill="none">
+ <defs>
+  <linearGradient id="side"><stop stop-color="#75efc9"/><stop offset=".03" stop-color="#258e77"/><stop offset=".47" stop-color="#165444"/><stop offset=".51" stop-color="#349982"/><stop offset=".93" stop-color="#14705e"/><stop offset="1" stop-color="#63d3aa"/></linearGradient>
+  <linearGradient id="face" x2=".6" y2="1"><stop stop-color="#59ceaa"/><stop offset="1" stop-color="#083d36"/></linearGradient>
+  <linearGradient id="top" x2=".8" y2="1"><stop stop-color="#d6ffae"/><stop offset="1" stop-color="#57edb8"/></linearGradient>
+  <path id="tile" d="M132 124q-16-9 0-18l101-56q17-9 34 0l101 56q16 9 0 18l-101 56q-17 9-34 0z"/>
+  <g id="layer">
+   <path fill="url(#side)" stroke="#86e7bb" d="M124 115v18q0 5 8 10l101 56q17 9 34 0l101-56q8-5 8-10v-18"/>
+   <use href="#tile" fill="url(#face)" stroke="#9effde"/>
+   <path d="m285 180 24-13m8-5 4-2" stroke="#bcffae" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="trace" stroke="#68efbc">
+   <path opacity=".5" d="M0 98 175 195M0 152l58 32v24l110 61h64m-232-2 90-50m-90 94 105-59h30m-31-177 102 56"/>
+   <g fill="#a2ffbe"><circle cx="58" cy="184" r="3"/><circle cx="104" cy="75" r="3"/><circle cx="105" cy="252" r="3"/></g>
+  </g>
+  <filter id="blur" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+ </defs>
+ <use href="#trace"/><use href="#trace" transform="translate(500 0) scale(-1 1)"/>
+ <use href="#tile" transform="translate(0 133)" stroke="#79ffc5" stroke-opacity=".32" stroke-dasharray="4 5"/>
+ <use href="#layer" y="103"/>
+ <use href="#tile" y="86" fill="#45ffac" filter="url(#blur)"/>
+ <use href="#layer" y="55"/>
+ <use href="#tile" y="38" fill="#63ffbb" filter="url(#blur)"/>
+ <use href="#layer"/>
+ <use href="#tile" fill="url(#top)" stroke="#e3ffcc" stroke-width="2"/>
+ <path d="M258 76 184 121l57 1-13 34 87-51-64 2 25-31z" fill="#075343"/>
+ <g stroke="#baffc2" stroke-width="2"><path d="M132 40v14m-7-7h14m238 14v18m-9-9h18M90 127v10m-5-5h10m307 88v10m-5-5h10"/></g>
+</svg>

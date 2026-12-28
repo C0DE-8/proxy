@@ -3,63 +3,52 @@ import { getMe, logout } from './api/auth.api.js'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage.jsx'
 import LoginPage from './pages/auth/LoginPage.jsx'
 import ProfilePage from './pages/profile/ProfilePage.jsx'
+import Devices from './pages/Devices.jsx'
+import DashboardLayout from './components/layout/DashboardLayout.jsx'
 import './App.css'
 
-function App() {
-  const [status, setStatus] = useState('checking')
-  const [view, setView] = useState('dashboard')
-  const [user, setUser] = useState(null)
-
+export default function App() {
+  const [user, setUser] = useState()
+  const [view, setView] = useState('')
+  const [error, setError] = useState('')
   useEffect(() => {
-    getMe()
-      .then((data) => {
-        setUser(data.user)
-        setStatus('signed-in')
-      })
-      .catch(() => setStatus('signed-out'))
+    let active = true
+    function expire() {
+      setUser(null)
+      setView('')
+      setError('')
+    }
+    window.addEventListener('session-ended', expire)
+    getMe().then(data => {
+      if (active) setUser(data.user)
+    }).catch(() => { if (active) expire() })
+    return () => {
+      active = false
+      window.removeEventListener('session-ended', expire)
+    }
   }, [])
-
-  function handleLogin(nextUser) {
-    setUser(nextUser)
-    setView(nextUser.role === 'admin' ? 'dashboard' : 'profile')
-    setStatus('signed-in')
-  }
 
   async function handleLogout() {
     try {
       await logout()
-    } finally {
       setUser(null)
-      setStatus('signed-out')
+      setView('')
+      setError('')
+    } catch {
+      setError('Could not sign out. Check your connection and try again.')
     }
   }
 
-  if (status === 'checking') {
-    return <main className="login-shell"><p>Checking session...</p></main>
-  }
+  if (user === undefined) return <main className="preload" role="status"><img src="/favicon.svg" width="54" alt="" />Opening Site Proxy…</main>
+  if (!user) return <LoginPage onLogin={setUser} />
 
-  if (status === 'signed-in' && user.role === 'admin' && view === 'dashboard') {
-    return (
-      <AdminDashboardPage
-        user={user}
-        onOpenProfile={() => setView('profile')}
-        onLogout={handleLogout}
-      />
-    )
-  }
-
-  if (status === 'signed-in') {
-    return (
-      <ProfilePage
-        user={user}
-        onProfileUpdated={setUser}
-        onBack={user.role === 'admin' ? () => setView('dashboard') : null}
-        onLogout={handleLogout}
-      />
-    )
-  }
-
-  return <LoginPage onLogin={handleLogin} />
+  const current = view || (user.role === 'admin' ? 'Workers' : 'Devices')
+  return (
+    <DashboardLayout user={user} view={current} onNavigate={setView} onLogout={handleLogout}>
+      {error && <p role="alert">{error}</p>}
+      {current === 'Workers' && user.role === 'admin' && <AdminDashboardPage />}
+      {current === 'Devices' && <Devices />}
+      {current === 'Profile' && <ProfilePage user={user} onProfileUpdated={setUser} />}
+    </DashboardLayout>
+  )
 }
-
-export default App

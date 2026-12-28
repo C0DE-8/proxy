@@ -1,39 +1,24 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 
-function Modal({ open, title, children, onClose }) {
+export default function Modal({ open, title, children, onClose }) {
+  const ref = useRef(null)
   useEffect(() => {
-    if (!open) return undefined
-
-    function handleKeyDown(event) {
-      if (event.key === 'Escape') onClose()
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [open, onClose])
-
-  if (!open) return null
+    const dialog = ref.current
+    if (open) dialog.showModal()
+    return () => dialog.close()
+  }, [open])
 
   return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
-      <section
-        className="modal-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        onMouseDown={(event) => event.stopPropagation()}
-      >
+    <dialog ref={ref} aria-labelledby="modal-title" onCancel={onClose}
+      onClick={event => { if (event.target === ref.current) onClose() }}>
+      <section className="modal-panel">
         <div className="modal-heading">
           <h2 id="modal-title">{title}</h2>
-          <button type="button" className="icon-button" aria-label="Close" onClick={onClose}>
-            <X size={20} />
-          </button>
+          <button type="button" className="icon-button" aria-label="Close" onClick={onClose}><X size={20}/></button>
         </div>
         {children}
       </section>
-    </div>
+    </dialog>
   )
 }
-
-export default Modal

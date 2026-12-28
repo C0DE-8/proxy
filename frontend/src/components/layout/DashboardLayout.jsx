@@ -1,37 +1,25 @@
-import { LogOut, UserRound } from 'lucide-react'
+import { LogOut, UserRound, Users, Server } from 'lucide-react'
 
-function DashboardLayout({ user, onOpenProfile, onLogout, children }) {
+export default function DashboardLayout({ user, view, onNavigate, onLogout, children }) {
+  const tabs = user.role === 'admin' ? ['Workers', 'Devices', 'Profile'] : ['Devices', 'Profile']
   return (
-    <main className="dashboard-shell">
-      <aside className="dashboard-sidebar">
-        <div className="brand-mark">SP</div>
-        <div className="sidebar-copy">
-          <p>Site Proxy</p>
-          <span>Admin workspace</span>
-        </div>
-        <div className="sidebar-spacer" />
-        <button type="button" className="sidebar-button" onClick={onOpenProfile}>
-          <UserRound size={18} aria-hidden="true" />
-          Profile
-        </button>
-        <button type="button" className="sidebar-button" onClick={onLogout}>
-          <LogOut size={18} aria-hidden="true" />
-          Sign out
-        </button>
-      </aside>
-
-      <div className="dashboard-content">
-        <header className="dashboard-header">
-          <div>
-            <p className="eyebrow">Operations</p>
-            <h1>Worker control</h1>
-            <p className="dashboard-user">Signed in as {user.username}</p>
-          </div>
-        </header>
+    <div className="workspace">
+      <header>
+        <div className="brand"><img src="/favicon.svg" width="36" alt="" />Site Proxy</div>
+        <nav>
+          {tabs.map(tab => {
+            const Icon = { Workers: Users, Devices: Server, Profile: UserRound }[tab]
+            return <button key={tab} aria-current={tab === view ? 'page' : undefined} onClick={() => onNavigate(tab)}><Icon size={17} />{tab}</button>
+          })}
+        </nav>
+        <span className="username">{user.username}</span>
+        <button className="secondary-button" onClick={onLogout}><LogOut size={16}/>Sign out</button>
+      </header>
+      <main className="content">
+        <p className="eyebrow">{view === 'Devices' ? 'Site A / Devices' : user.role + ' workspace'}</p>
+        <h1>{view === 'Devices' ? 'Stations' : view}</h1>
         {children}
-      </div>
-    </main>
+      </main>
+    </div>
   )
 }
-
-export default DashboardLayout

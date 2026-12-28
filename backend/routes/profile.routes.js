@@ -57,7 +57,7 @@ export function createProfileRouter(db) {
 
       if (!user || user.disabled || !(await bcrypt.compare(currentPassword, user.password_hash))) {
         await connection.rollback();
-        return res.status(401).json({ error: 'Current password is incorrect.' });
+        return res.status(400).json({ error: 'Current password is incorrect.' });
       }
 
       const updates = [];

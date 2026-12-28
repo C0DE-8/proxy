@@ -1,5 +1,4 @@
 import 'dotenv/config';
-import bcrypt from 'bcrypt';
 import mysql from 'mysql2/promise';
 import { createServerConnection, getDatabaseConfig } from '../config/database.js';
 
@@ -48,32 +47,6 @@ try {
   if (!existingColumns.has('last_seen_at')) {
     await databaseConnection.query('ALTER TABLE users ADD COLUMN last_seen_at DATETIME NULL');
   }
-
-  const adminPasswordHash = await bcrypt.hash('123456', 12);
-  await databaseConnection.query(
-    `
-      INSERT INTO users (username, password_hash, role, disabled)
-      VALUES (?, ?, 'admin', 0)
-      ON DUPLICATE KEY UPDATE
-        password_hash = VALUES(password_hash),
-        role = 'admin',
-        disabled = 0
-    `,
-    ['admin@admin.com', adminPasswordHash],
-  );
-
-  const workerPasswordHash = await bcrypt.hash('123456', 12);
-  await databaseConnection.query(
-    `
-      INSERT INTO users (username, password_hash, role, disabled)
-      VALUES (?, ?, 'worker', 0)
-      ON DUPLICATE KEY UPDATE
-        password_hash = VALUES(password_hash),
-        role = 'worker',
-        disabled = 0
-    `,
-    ['8amlight@gmail.com', workerPasswordHash],
-  );
 
   console.log('Migration complete.');
 } catch (error) {

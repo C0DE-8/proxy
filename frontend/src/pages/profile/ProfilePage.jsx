@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { updateProfile } from '../../api/profile.api.js'
-import SignOutButton from '../../components/common/SignOutButton.jsx'
+
 import ProfileForm from '../../components/profile/ProfileForm.jsx'
 
-function ProfilePage({ user, onProfileUpdated, onBack, onLogout }) {
+function ProfilePage({ user, onProfileUpdated }) {
   const [username, setUsername] = useState(user.username)
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
@@ -27,30 +27,19 @@ function ProfilePage({ user, onProfileUpdated, onBack, onLogout }) {
   }
 
   return (
-    <main className="profile-shell">
-      <section className="profile-panel">
-        <p className="eyebrow">Site Proxy</p>
-        <h1>Profile</h1>
-        <p className="account-role">{user.role}</p>
-
-        <ProfileForm
-          username={username}
-          currentPassword={currentPassword}
-          newPassword={newPassword}
-          message={message}
-          error={error}
-          onUsernameChange={setUsername}
-          onCurrentPasswordChange={setCurrentPassword}
-          onNewPasswordChange={setNewPassword}
-          onSubmit={handleSubmit}
-        />
-
-        {onBack && (
-          <button type="button" className="secondary-button" onClick={onBack}>Back to dashboard</button>
-        )}
-        <SignOutButton onLogout={onLogout} />
-      </section>
-    </main>
+    <section className="dashboard-section profile-panel">
+      <ProfileForm
+        username={username}
+        currentPassword={currentPassword}
+        newPassword={newPassword}
+        message={message}
+        error={error}
+        onUsernameChange={setUsername}
+        onCurrentPasswordChange={setCurrentPassword}
+        onNewPasswordChange={setNewPassword}
+        onSubmit={handleSubmit}
+      />
+    </section>
   )
 }
 

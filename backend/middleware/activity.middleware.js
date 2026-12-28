@@ -1,14 +1,20 @@
 export function createActivityMiddleware(db) {
-  return (req, _res, next) => {
-    const userId = req.session?.user?.id;
+  return async (req, res, next) => {
+    const user = req.session?.user;
+    if (!user || req.path === '/api/login' || req.path === '/api/logout') return next();
 
-    if (userId) {
-      db.query('UPDATE users SET last_seen_at = CURRENT_TIMESTAMP WHERE id = ?', [userId])
-        .catch((error) => {
-          console.error('Activity update failed:', error.code || error.message);
-        });
+    const [rows] = await db.query(
+      'SELECT id, username, role FROM users WHERE id = ? AND disabled = 0',
+      [user.id],
+    );
+    if (!rows.length || rows[0].role !== user.role) {
+      return req.session.destroy(() => {
+        res.clearCookie('siteproxy_session');
+        res.status(401).json({ error: 'Please sign in again.' });
+      });
     }
-
-    next();
+    req.session.user = rows[0];
+    await db.query('UPDATE users SET last_seen_at = CURRENT_TIMESTAMP WHERE id = ?', [user.id]);
+    return next();
   };
 }
