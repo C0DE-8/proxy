@@ -140,3 +140,49 @@ button:focus-visible {
     padding: 28px 22px;
   }
 }
+
+.profile-shell {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.profile-panel {
+  width: min(520px, 100%);
+  padding: 40px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #d9ded9;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(24, 32, 27, 0.18);
+}
+
+.profile-panel h1 {
+  margin-bottom: 8px;
+}
+
+.profile-panel form {
+  margin-top: 28px;
+}
+
+.profile-panel .secondary-button {
+  margin-top: 14px;
+}
+
+.form-message {
+  margin: 10px 0 0;
+  color: #2f6b4f;
+  font-size: 14px;
+}
+
+@media (max-width: 520px) {
+  .profile-shell {
+    padding: 16px;
+  }
+
+  .profile-panel {
+    padding: 28px 22px;
+  }
+}
