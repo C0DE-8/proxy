@@ -1,6 +1,9 @@
+// Vite proxies development requests to the local backend.
+const apiOrigin = import.meta.env.PROD ? (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '') : ''
+
 export async function requestJson(path, options = {}) {
   try {
-    const response = await fetch(`/api${path}`, {
+    const response = await fetch(`${apiOrigin}/api${path}`, {
       credentials: 'include',
       ...options,
       headers: {

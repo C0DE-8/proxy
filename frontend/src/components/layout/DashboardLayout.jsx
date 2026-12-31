@@ -21,6 +21,7 @@ export default function DashboardLayout({ user, view, onNavigate, onLogout, chil
         <h1>{view === 'Devices' ? 'Stations' : view}</h1>
         {children}
       </main>
+      <footer className="license-footer">© 2026 Jara Power contributors · <a href="/license.txt" rel="license noopener" target="_blank">MIT License</a></footer>
     </div>
   )
 }

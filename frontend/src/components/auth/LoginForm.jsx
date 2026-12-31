@@ -23,7 +23,7 @@ export default function LoginForm({ busy, username, password, error, onUsernameC
       </div>
       <AlertMessage>{error}</AlertMessage>
       <button disabled={busy}>{busy ? 'Signing in…' : <>Sign in <ArrowRight size={18}/></>}</button>
-      <small><ShieldCheck size={16}/>Authorized personnel only</small>
+      <small><ShieldCheck size={16}/>Authorized personnel only · <a href="/license.txt" rel="license noopener" target="_blank">MIT License</a></small>
     </form>
   )
 }

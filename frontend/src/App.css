@@ -253,3 +253,7 @@ dd { text-align: right; font-weight: 600 }
   .charge { font-size: 18px }
   .station-filters button { font-size: 12px }
 }
+
+.license-footer { padding: 0 16px 24px; text-align: center; font-size: 13px; color: var(--muted) }
+a[rel~="license"] { color: var(--green); text-underline-offset: 3px; white-space: nowrap }
+.login-panel small { flex-wrap: wrap }

@@ -27,6 +27,16 @@ From `backend`, run `npm run migrate` and, if needed, `npm run create-admin`. Mi
 The backend keeps the Site A token in memory and shares station results for 10 seconds. It retries a rejected station list session once. Release commands are never automatically retried. A failed or incomplete fetch shows a retry message. The reader caps each fetch at 100 pages of 100 stations. Times are displayed in the browser's local timezone for last-online activity.
 
 
+## Live URLs
+
+The public settings in `frontend/.env` configure https://jarapower.space and https://api.jarapower.space. Production builds append `/api` to the API origin. Set `FRONTEND_URL=https://jarapower.space` in the backend environment to allow credentialed browser requests from that origin. Rebuild the frontend after changes and restart the backend after updating its environment.
+
+Serve the contents of `frontend/dist` at the site root and route the API subdomain to Express with the `/api` prefix intact. Both hosts need valid HTTPS certificates. Keep the backend environment file outside the public web root. For a single-origin build, set `VITE_API_URL=` in `frontend/.env.local` before building.
+
 ## Social previews
 
 The sign-in banner and social cards use the original artwork in `frontend/public/jara-power.png`. Set `VITE_PUBLIC_SITE_URL` to the public HTTPS origin before building the frontend so social platforms receive an absolute image URL. On Vercel, the production hostname is used automatically when available. Local builds use the relative image path.
+
+## License
+
+Jara Power is licensed under the [MIT License](LICENSE).
