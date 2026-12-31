@@ -40,7 +40,7 @@ export default function App() {
     }
   }
 
-  if (user === undefined) return <main className="preload" role="status"><img src="/favicon.svg" width="54" alt="" />Opening Site Proxy…</main>
+  if (user === undefined) return <main className="preload" role="status"><img src="/favicon.svg" width="64" alt="" />Opening Jara Power…</main>
   if (!user) return <LoginPage onLogin={setUser} />
 
   const current = view || (user.role === 'admin' ? 'Workers' : 'Devices')

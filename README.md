@@ -1,4 +1,4 @@
-# Site Proxy
+# Jara Power
 
 Workers sign in with local accounts and open Devices → Stations. Admins can also manage workers. Both roles see every station available to the configured HeyCharge account. The only station command available through the proxy is the standard single power bank release.
 
@@ -25,3 +25,8 @@ From `backend`, run `npm run migrate` and, if needed, `npm run create-admin`. Mi
 - Use `npm test` in backend and `npm run lint` in frontend for checks. Run `TEST_RELEASE_DB=1 npm test` in backend with a local MySQL or MariaDB connection to include the integration test. It uses temporary tables and simulated device commands.
 
 The backend keeps the Site A token in memory and shares station results for 10 seconds. It retries a rejected station list session once. Release commands are never automatically retried. A failed or incomplete fetch shows a retry message. The reader caps each fetch at 100 pages of 100 stations. Times are displayed in the browser's local timezone for last-online activity.
+
+
+## Social previews
+
+The sign-in banner and social cards use the original artwork in `frontend/public/jara-power.png`. Set `VITE_PUBLIC_SITE_URL` to the public HTTPS origin before building the frontend so social platforms receive an absolute image URL. On Vercel, the production hostname is used automatically when available. Local builds use the relative image path.

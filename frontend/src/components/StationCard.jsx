@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, ChevronDown, Info, MapPin, Zap } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Info, MapPin } from 'lucide-react'
 import { requestJson } from '../api/http.client.js'
 import { naira } from '../api/releases.js'
 import ReleaseDialog from './ReleaseDialog.jsx'
@@ -86,7 +86,7 @@ export default function StationCard({ station, user, expanded, onToggle, disable
   return (
     <article className="station-card">
       <div className="station-banner">
-        <div className="station-symbol"><Zap size={30} fill="currentColor"/></div>
+        <div className="station-symbol"><img src="/favicon.svg" width="56" alt=""/></div>
         <div className="station-identity">
           <div><span className="device-id">{station.device}</span>
             <span className={'status ' + (station.online ? 'active' : 'disabled')}>{station.online ? 'Online' : 'Offline'}</span>

@@ -1,3 +1,4 @@
+import Brand from '../../components/common/Brand.jsx'
 import { useState } from 'react'
 import { login } from '../../api/auth.api.js'
 import LoginForm from '../../components/auth/LoginForm.jsx'
@@ -27,17 +28,10 @@ function LoginPage({ onLogin }) {
   return (
     <main className="login-shell">
       <div className="login-card">
-        <aside className="art">
-          <div className="brand"><img src="/favicon.svg" width="40" alt="" />Site Proxy</div>
-          <img className="station-art" src="/station.svg" alt="" />
-          <div className="caption">
-            <h2>Device operations</h2>
-            <p>Monitor station status and availability across your network.</p>
-          </div>
-        </aside>
+        <div className="login-banner"><Brand banner /></div>
         <section className="login-panel">
           <h1>Welcome back</h1>
-          <p className="login-copy">Sign in to your Site Proxy account.</p>
+          <p className="login-copy">Sign in to your Jara Power account.</p>
           <LoginForm
             busy={busy}
             username={username}

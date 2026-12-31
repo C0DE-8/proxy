@@ -116,7 +116,7 @@ function AdminDashboardPage() {
           <div>
             <p className="section-kicker">Team access</p>
             <h2>Worker activity</h2>
-            <p>Login and recent proxy activity are recorded by the server.</p>
+            <p>View each worker’s last sign-in and recent activity.</p>
           </div>
           <span className="worker-count"><UserPlus size={16} aria-hidden="true" /> {workers.length}</span>
         </div>

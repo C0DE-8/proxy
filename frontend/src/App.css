@@ -1,37 +1,24 @@
 .login-shell {
   display: grid;
   place-items: center;
-  padding: 32px;
+  padding: 28px 16px;
   min-height: 100svh;
-  background: radial-gradient(ellipse at 15% 20%, #dff3eb, transparent 55%), #f3f7f5;
+  background: radial-gradient(ellipse at 15% 12%, #e0ead4, transparent 55%),
+    radial-gradient(ellipse at 95% 95%, #e4edd9, transparent 52%), #f6f8f3;
 }
 .login-card {
-  width: min(100%, 1000px);
-  display: grid;
-  grid-template-columns: 47% 1fr;
+  width: min(100%, 490px);
   border-radius: 26px;
   overflow: hidden;
   background: white;
-  box-shadow: 0 28px 75px #0e3c2c18, 0 2px 6px #0e3c2c08;
+  box-shadow: 0 28px 75px #33462416, 0 2px 6px #33462408;
 }
-.art {
-  color: white;
-  background: radial-gradient(#b2ffdc21 .8px, transparent 1px) center / 19px 19px,
-    radial-gradient(ellipse at 45% 45%, #126857, #063f37 59%, #062e29);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 584px;
-}
-.brand { font-weight: 700; font-size: 23px; white-space: nowrap }
-.art .brand { margin: 38px 9% 0 }
-.art .brand img { background: #aaffa0; border-radius: 12px; padding: 2px }
-.station-art { width: 100% }
-.caption { margin: 0 9% 44px }
-.caption h2 { font-size: 29px }
-.caption p { color: #c6e5da; margin-top: 10px; max-width: 320px; font-size: 16px }
-.login-panel { padding: 50px 14%; align-self: center }
-.login-copy { font-size: 16px; color: var(--muted); margin: 10px 0 32px }
+.brand { display: block; width: 176px; height: auto; mix-blend-mode: multiply }
+.brand-banner { display: block; width: 100%; mix-blend-mode: multiply }
+.login-banner { padding: 26px 9%; background: #f7faef; border-bottom: 1px solid var(--line) }
+.login-panel { padding: 32px 10% 36px }
+.login-panel h1 { font-size: 30px }
+.login-copy { font-size: 16px; color: var(--muted); margin: 8px 0 22px }
 .login-panel small { margin-top: 16px; justify-content: center; gap: 6px }
 .login-panel form > button { min-height: 50px; font-size: 16px }
 .field { position: relative; color: var(--muted) }
@@ -44,12 +31,12 @@
   padding: 8px 13px;
   font-size: 14px;
 }
-.secondary-button { border-color: var(--line); color: #284941 }
+.secondary-button { border-color: var(--line); color: #39492c }
 .icon-button, .text-button { padding: 8px }
 .text-button { color: var(--green); gap: 4px }
 .secondary-button:hover, .icon-button:hover, .text-button:hover, nav button:hover, nav [aria-current] {
-  color: #00664c;
-  background: #e4f6ed;
+  color: #405e28;
+  background: #edf4e4;
 }
 header, nav, .section-heading, .modal-heading, .modal-actions, .table-actions, .pagination, .editor-actions {
   display: flex;
@@ -126,17 +113,12 @@ dt { color: var(--muted); flex-shrink: 0 }
 dd { text-align: right; font-weight: 600 }
 @media (max-width: 900px) {
   .username { display: none }
-  .login-panel { padding-inline: 9% }
   .metric-card { padding: 16px; gap: 10px }
 }
 @media (max-width: 760px) {
-  .login-shell { padding: 16px }
-  .login-card { max-width: 465px; display: block; border-radius: 20px }
-  .art { min-height: 0; flex-direction: row; align-items: center; height: 106px }
-  .art .brand { margin: 0 0 0 7%; font-size: 21px }
-  .station-art { width: 42%; max-height: 110px }
-  .caption { display: none }
-  .login-panel { padding: 34px 7% }
+  .brand { width: min(43vw, 166px) }
+  .login-banner { padding: 22px 6% }
+  .login-panel { padding: 26px 7% }
   header { flex-wrap: wrap; justify-content: space-between; padding-bottom: 10px }
   nav { order: 3; width: 100%; margin: 4px 0 0; gap: 2px }
   nav button { flex: 1; padding: 8px 4px; gap: 5px; font-size: 13px }
@@ -185,7 +167,7 @@ dd { text-align: right; font-weight: 600 }
 .station-tools, .inventory-head, .bank-head { justify-content: space-between }
 .station-tools { margin: 26px 0 18px }
 .station-tools input { min-width: 315px; padding-block: 10px; font-size: 14px }
-.station-filters { gap: 4px; padding: 4px; border-radius: 12px; background: #e5eeea }
+.station-filters { gap: 4px; padding: 4px; border-radius: 12px; background: #e8eee1 }
 .station-filters button { background: transparent; color: #4a645c; padding: 6px 14px; font-size: 14px; gap: 8px }
 .station-filters button:hover, .station-filters button[aria-pressed=true] {
   background: white; color: var(--green); box-shadow: 0 2px 5px #12362912
@@ -193,7 +175,7 @@ dd { text-align: right; font-weight: 600 }
 .station-filters span, .inventory h2 span {
   border-radius: 20px; padding: 1px 7px; font-size: 12px; background: #d6e6df; color: #36564b;
 }
-.station-filters [aria-pressed=true] span, .inventory h2 span { background: #d9f7e8; color: #076d50 }
+.station-filters [aria-pressed=true] span, .inventory h2 span { background: #e6f2d9; color: #435930 }
 .station-card {
   margin-bottom: 18px; background: white; border-radius: 20px; overflow: hidden;
   box-shadow: 0 5px 18px #122e2808, 0 0 0 1px #dce6e1;
@@ -201,19 +183,16 @@ dd { text-align: right; font-weight: 600 }
 .station-banner {
   padding: 28px; gap: 20px; color: #fff;
   background: radial-gradient(#b3efda18 .8px, transparent 1px) center / 16px 16px,
-    linear-gradient(115deg, #093931, #075b48);
+    linear-gradient(115deg, #25391f, #52683b);
 }
-.station-symbol {
-  display: grid; place-items: center; flex: none; width: 58px; height: 66px;
-  background: #baffab16; border: 1px solid #a0fabe45; border-radius: 15px; color: #bcff99;
-}
+.station-symbol img { display: block; border-radius: 12px }
 .station-identity { flex: 1; min-width: 0; overflow-wrap: anywhere }
 .station-identity > div, .station-controls { flex-wrap: wrap; gap: 8px }
 .station-identity .status { font-size: 12px; padding: 2px 9px }
 .station-identity .active { background: #a2ffc626; color: #a6ffca }
-.device-id { font-size: 13px; color: #cbebe1; letter-spacing: .055em; font-weight: 600 }
+.device-id { font-size: 13px; color: #e1ebd6; letter-spacing: .055em; font-weight: 600 }
 .station-identity h2 { margin: 7px 0; font-size: 23px; letter-spacing: -.02em }
-.station-identity p { align-items: baseline; gap: 6px; font-size: 14px; color: #d3ede5 }
+.station-identity p { align-items: baseline; gap: 6px; font-size: 14px; color: #edf4e4 }
 .station-identity p svg { align-self: flex-start; margin-top: 3px }
 .station-controls button { color: white; font-size: 14px; background: #ffffff0e; border: 1px solid #ffffff47; padding: 9px 12px }
 .station-controls button:hover, .station-controls button[aria-expanded=true] { background: #ffffff21 }
@@ -227,10 +206,10 @@ dd { text-align: right; font-weight: 600 }
 .inventory h2 span { display: inline-block; font-size: 15px; vertical-align: 2px; padding: 3px 9px; margin-left: 4px }
 .inventory-head p, .bank-note, .offline-note { color: var(--muted); font-size: 14px }
 .bank-options { gap: 20px; color: var(--muted); font-size: 14px }
-.bank-options strong { color: #0b5945; font-size: 18px }
+.bank-options strong { color: #435930; font-size: 18px }
 .bank-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px }
 .bank { border-radius: 14px; padding: 18px; background: #f5f7f6; border: 1px solid var(--line) }
-.bank.ready { background: linear-gradient(#f6fcf9, white); border-color: #cce5da }
+.bank.ready { background: linear-gradient(#f8fbf4, white); border-color: #d6e4cc }
 .bank-head { gap: 4px }
 .bank-head .status { padding: 3px 9px; font-size: 12px }
 .bank small { margin: 6px 0; overflow-wrap: anywhere; display: block; font-variant-numeric: tabular-nums }

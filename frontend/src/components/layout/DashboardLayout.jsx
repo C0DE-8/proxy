@@ -1,3 +1,4 @@
+import Brand from '../common/Brand.jsx'
 import { LogOut, UserRound, Users, Server, ReceiptText } from 'lucide-react'
 
 export default function DashboardLayout({ user, view, onNavigate, onLogout, children }) {
@@ -5,7 +6,7 @@ export default function DashboardLayout({ user, view, onNavigate, onLogout, chil
   return (
     <div className="workspace">
       <header>
-        <div className="brand"><img src="/favicon.svg" width="36" alt="" />Site Proxy</div>
+        <Brand />
         <nav>
           {tabs.map(tab => {
             const Icon = { Workers: Users, Devices: Server, Releases: ReceiptText, Profile: UserRound }[tab]
