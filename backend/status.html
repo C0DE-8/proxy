@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142719">
+  <meta name="robots" content="noindex">
+  <title>Jara Power · Backend status</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23142719'/%3E%3Cpath fill='%23c2fa85' d='M24 4 9 23h10l-3 13 15-19H21z'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px;
+      color: #172d1e; font: 16px/1.5 system-ui, sans-serif;
+      background: radial-gradient(#708d5c22 1px, transparent 1px) center / 22px 22px, #f2f6ee;
+    }
+    main {
+      width: min(100%, 830px); background: white; border-radius: 28px;
+      box-shadow: 0 24px 70px #1636201a, 0 2px 8px #16362009; overflow: hidden;
+    }
+    section {
+      position: relative; padding: clamp(26px, 6vw, 54px); color: white;
+      background: radial-gradient(circle at 84% 50%, #51763d, transparent 41%), linear-gradient(120deg, #11271a, #223e26);
+    }
+    header, footer, .check, .actions, button, a { display: flex; align-items: center; gap: 12px }
+    header { font-size: 23px; letter-spacing: -.04em; font-weight: 750 }
+    header svg { width: 44px; height: 44px }
+    h1 { margin: 48px 0 18px; font-size: clamp(36px, 5.2vw, 60px); letter-spacing: -.055em; line-height: 1.08 }
+    h1 span { color: #c4fa8a; display: block }
+    section p { margin: 0; color: #d0e1cd; font-size: 16px }
+    .battery { position: absolute; width: 31%; top: 50%; right: 5%; transform: translateY(-50%) }
+    footer { justify-content: space-between; padding: 26px clamp(26px, 6vw, 54px); flex-wrap: wrap; gap: 22px }
+    .check::before {
+      content: ""; width: 10px; height: 10px; border-radius: 50%; margin: 6px;
+      background: currentColor; box-shadow: 0 0 0 6px #9999991a; color: #87947e;
+    }
+    .check[data-state="ok"]::before { color: #3e9b48; box-shadow: 0 0 0 6px #e8f7e5 }
+    .check[data-state="error"]::before { color: #be4d32; box-shadow: 0 0 0 6px #ffebe5 }
+    small { color: #60725e; display: block; font-size: 13px }
+    button, a { justify-content: center; gap: 8px; font: 600 14px system-ui; padding: 12px 16px; border-radius: 12px; cursor: pointer }
+    a { color: #354c2c; border: 1px solid #dce5d6; text-decoration: none }
+    button { background: #405b30; color: white; border: 1px solid transparent }
+    button:hover { background: #293f23 }
+    a:hover { background: #f2f6ee }
+    button:disabled { opacity: .65; cursor: wait }
+    @media (max-width: 680px) {
+      body { padding: 14px }
+      main { max-width: 440px }
+      .battery { top: 12px; right: 10px; width: 84px; transform: none }
+      header { font-size: 20px }
+      header svg { width: 36px; height: 36px }
+      h1 { margin-top: 42px; font-size: clamp(28px, 8.5vw, 38px) }
+      section p { font-size: 14px }
+      .actions { width: 100%; gap: 8px }
+      button, a { flex: 1; padding: 12px 4px; font-size: 13px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <header>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="38" fill="#fbfcf8"/>
+  <g fill="none" stroke="#435930" stroke-linejoin="round" stroke-linecap="round" stroke-width="6">
+    <path d="M94 165V32q0-5 5-6l54-7 14 2q5 1 5 6v138q0 6-6 6h-13l-55-6Z"/>
+    <path d="M153 20v150M172 119q11 8 0 28M94 122l-74 6q-6 0-6 6v20q0 5 6 6l48 6 26-3M17 129l51 7v29m0-29 26-2"/>
+    <path stroke-width="5" d="M108 35v7m-5-3a6 6 0 1 0 10 0m-1 106 16 1M26 139l6 1m7 1 6 1m7 1 6 1M26 150l6 1m7 1 6 1m7 1 6 1"/>
+  </g>
+</svg>
+        Jara Power
+      </header>
+      <h1>Jara Power<br>backend <span>is running.</span></h1>
+      <p>Power Jara, No Dey Worry!</p>
+      <svg class="battery" aria-hidden="true" viewBox="0 0 260 280" fill="none">
+        <defs>
+          <linearGradient id="shell" x2="1" y2="1">
+            <stop stop-color="#e4ffbb"/><stop offset=".5" stop-color="#88ba6d"/><stop offset="1" stop-color="#345a36"/>
+          </linearGradient>
+          <linearGradient id="cell" x2="0" y2="1">
+            <stop stop-color="#e2ff94"/><stop offset="1" stop-color="#86da5b"/>
+          </linearGradient>
+        </defs>
+        <circle cx="130" cy="140" r="124" stroke="#cdffa8" stroke-opacity=".16" stroke-dasharray="2 6"/>
+        <circle cx="130" cy="140" r="105" stroke="#cdffa8" stroke-opacity=".13"/>
+        <g transform="rotate(14 130 140)">
+          <rect x="108" y="34" width="44" height="30" rx="8" fill="url(#shell)"/>
+          <rect x="73" y="54" width="120" height="190" rx="26" fill="#274127"/>
+          <rect x="70" y="48" width="120" height="190" rx="26" fill="url(#shell)"/>
+          <rect x="78" y="56" width="104" height="174" rx="19" fill="#1c381f"/>
+          <g fill="url(#cell)">
+            <rect x="86" y="65" width="88" height="34" rx="9"/>
+            <rect x="86" y="106" width="88" height="34" rx="9"/>
+            <rect x="86" y="147" width="88" height="34" rx="9"/>
+            <rect x="86" y="188" width="88" height="34" rx="9"/>
+          </g>
+          <circle cx="130" cy="143" r="36" fill="#193922" stroke="#bded8f" stroke-width="3"/>
+          <path d="M137 118 111 149H128L123 169 150 137H133Z" fill="#c5fc87"/>
+        </g>
+      </svg>
+    </section>
+    <footer>
+      <div class="check" role="status">
+        <div><strong id="result">Database health</strong><small id="time">See the health API for status</small></div>
+      </div>
+      <div class="actions">
+        <a href="/api/health">Health API ↗</a>
+        <button type="button" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 10a9 9 0 1 0-2 8M21 3v7h-7"/>
+          </svg>
+          Recheck
+        </button>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const check = document.querySelector('.check')
+    const result = document.querySelector('#result')
+    const time = document.querySelector('#time')
+    const button = document.querySelector('button')
+    async function checkHealth() {
+      button.disabled = true
+      check.dataset.state = 'pending'
+      result.textContent = 'Checking database…'
+      time.textContent = 'Waiting for the health API'
+      const controller = new AbortController()
+      const timeout = setTimeout(() => controller.abort(), 8000)
+      try {
+        const response = await fetch('/api/health', { cache: 'no-store', credentials: 'omit', signal: controller.signal })
+        if (!response.ok || (await response.json()).ok !== true) throw new Error()
+        check.dataset.state = 'ok'
+        result.textContent = 'Database connected'
+      } catch {
+        check.dataset.state = 'error'
+        result.textContent = 'Health check failed'
+      } finally {
+        clearTimeout(timeout)
+        time.textContent = 'Last checked at ' + new Date().toLocaleTimeString()
+        button.disabled = false
+      }
+    }
+    button.addEventListener('click', checkHealth)
+    checkHealth()
+  </script>
+</body>
+</html>

@@ -21,7 +21,7 @@ From `backend`, run `npm run migrate` and, if needed, `npm run create-admin`. Mi
 ## Run
 
 - For development, use `npm run dev` in each directory. Vite forwards /api requests to the backend port.
-- For a combined server, run `npm run build` in frontend and `npm start` in backend. Serve production traffic over HTTPS with NODE_ENV=production. Set TRUST_PROXY_HOPS=1 only when a single trusted reverse proxy terminates HTTPS and overwrites forwarded headers.
+- Build the frontend separately with `npm run build` in `frontend`. Run the API with `npm start` in `backend`. The API does not require the frontend files. Serve production traffic over HTTPS with NODE_ENV=production. Set TRUST_PROXY_HOPS=1 only when a single trusted reverse proxy terminates HTTPS and overwrites forwarded headers.
 - Use `npm test` in backend and `npm run lint` in frontend for checks. Run `TEST_RELEASE_DB=1 npm test` in backend with a local MySQL or MariaDB connection to include the integration test. It uses temporary tables and simulated device commands.
 
 The backend keeps the Site A token in memory and shares station results for 10 seconds. It retries a rejected station list session once. Release commands are never automatically retried. A failed or incomplete fetch shows a retry message. The reader caps each fetch at 100 pages of 100 stations. Times are displayed in the browser's local timezone for last-online activity.
@@ -31,7 +31,7 @@ The backend keeps the Site A token in memory and shares station results for 10 s
 
 The public settings in `frontend/.env` configure https://jarapower.space and https://api.jarapower.space. Production builds append `/api` to the API origin. Set `FRONTEND_URL=https://jarapower.space` in the backend environment to allow credentialed browser requests from that origin. Rebuild the frontend after changes and restart the backend after updating its environment.
 
-Serve the contents of `frontend/dist` at the site root and route the API subdomain to Express with the `/api` prefix intact. Both hosts need valid HTTPS certificates. Keep the backend environment file outside the public web root. For a single-origin build, set `VITE_API_URL=` in `frontend/.env.local` before building.
+Serve the contents of `frontend/dist` at the site root and route the API subdomain to Express with the `/api` prefix intact. Both hosts need valid HTTPS certificates. Keep the backend environment file outside the public web root.
 
 ## Social previews
 
