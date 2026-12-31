@@ -74,7 +74,7 @@ export function createStationReader(env = process.env, request = fetch) {
     throw new Error('Incomplete list');
   }
 
-  return async () => {
+  async function read() {
     if (expires > Date.now()) return cached;
     if (!pending) {
       pending = load().then(devices => {
@@ -84,7 +84,44 @@ export function createStationReader(env = process.env, request = fetch) {
       }).finally(() => { pending = null; });
     }
     return pending;
+  }
+
+  read.slots = async stationId => {
+    const station = (await load()).find(d => d.id === stationId);
+    if (!station?.online || !station.imei) return null;
+    const query = new URLSearchParams({ imei: station.imei, token });
+    const result = await call('cabinet/getSlotListByBoxNumber?' + query);
+    if (result.code !== 200 || !Array.isArray(result.data?.list)) throw new Error('Slots unavailable');
+    const slots = Array.from({ length: Number(result.data.slot_num || station.slots) }, (_, index) => {
+      const number = index + 1;
+      const row = result.data.list.find(item => Number(item.slot_id) === number);
+      const battery = row?.bat_id?.trim() || '';
+      // Site A flags a user-reported fault after more than one report.
+      const faulty = row && ['', 'battery_'].some(prefix =>
+        Number(row[prefix + 'operator_error']) || Number(row[prefix + 'hardware_error']) ||
+        Number(row[prefix + 'user_error']) > 1);
+      const state = faulty ? 'Faulty' : !battery ? 'Empty'
+        : Number(row.bat_inf_online) !== 1 ? 'Offline' : 'Ready';
+      return { number, battery, level: Number(row?.bat_cap || 0), state };
+    });
+    return { station, slots };
   };
+
+  // Never retry a physical operation, even after a network or session error.
+  read.release = async (station, slot) => {
+    expires = 0;
+    const result = await call('cabinet/popupBattery', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ imei: station.imei, bat_id: slot.battery, slot_id: slot.number, token }),
+    });
+    expires = 0;
+    if (result.code === 200) return 'released';
+    if ([401, 403].includes(result.code)) return 'failed';
+    return 'review';
+  };
+
+  return read;
 }
 
 export function createDevicesRouter(read = createStationReader()) {

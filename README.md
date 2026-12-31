@@ -1,6 +1,14 @@
 # Site Proxy
 
-Workers sign in with local accounts and open Devices → Stations. Admins can also manage workers. Both roles see every station available to the configured HeyCharge account. The proxy exposes a read-only list and details. It does not grant access to Site A's assignment, financial, or device controls.
+Workers sign in with local accounts and open Devices → Stations. Admins can also manage workers. Both roles see every station available to the configured HeyCharge account. The only station command available through the proxy is the standard single power bank release.
+
+## Releases
+
+- On Devices expand an online station to see available banks and charge levels. Use Show all slots to check empty and unavailable slots. Select a ready slot, check the account, battery and amount, then confirm when someone is present to collect it. This sends a real command to Site A.
+- On Releases, workers see their own history and admins can filter by account, including deleted accounts with recorded activity. Totals sum the saved price of confirmed releases through this proxy. They do not represent payment collection or activity performed directly on Site A.
+- Admins can set a new whole-naira price under Releases. The starting price is ₦700. If the price changes while a confirmation is open, reopen the station. The calculator previews the current rate without sending a command.
+- The server rechecks the slot and reserves it before sending one command. A successful Site A response records a release. The same slot has a 60-second cooldown. An uncertain result holds the slot for admin review. Check the physical station and Site A before selecting Resolve. A pending record left by an interruption becomes reviewable after five minutes. Refresh the history to see changes. Manual decisions are final and never send another command.
+- Run `npm run migrate` from backend when upgrading. The release tables are defined in `backend/sql/releases.sql`. The migration preserves past prices and records.
 
 ## Setup
 
@@ -14,6 +22,6 @@ From `backend`, run `npm run migrate` and, if needed, `npm run create-admin`. Mi
 
 - For development, use `npm run dev` in each directory. Vite forwards /api requests to the backend port.
 - For a combined server, run `npm run build` in frontend and `npm start` in backend. Serve production traffic over HTTPS with NODE_ENV=production. Set TRUST_PROXY_HOPS=1 only when a single trusted reverse proxy terminates HTTPS and overwrites forwarded headers.
-- Use `npm test` in backend and `npm run lint` in frontend for checks.
+- Use `npm test` in backend and `npm run lint` in frontend for checks. Run `TEST_RELEASE_DB=1 npm test` in backend with a local MySQL or MariaDB connection to include the integration test. It uses temporary tables and simulated device commands.
 
-The backend keeps the Site A token in memory and shares station results for 10 seconds. It retries a rejected session once. A failed or incomplete fetch shows a retry message. The reader caps each fetch at 100 pages of 100 stations. Times are displayed in the browser's local timezone for last-online activity.
+The backend keeps the Site A token in memory and shares station results for 10 seconds. It retries a rejected station list session once. Release commands are never automatically retried. A failed or incomplete fetch shows a retry message. The reader caps each fetch at 100 pages of 100 stations. Times are displayed in the browser's local timezone for last-online activity.

@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { fileURLToPath } from 'node:url';
-import { createDevicesRouter } from './routes/devices.routes.js';
+import { createReleaseRouter } from './routes/releases.routes.js';
+import { createStationReader, createDevicesRouter } from './routes/devices.routes.js';
 import express from 'express';
 import { createDatabasePool } from './config/database.js';
 import { createSessionMiddleware, createSessionStore } from './config/session.js';
@@ -24,7 +25,9 @@ app.use(createActivityMiddleware(db));
 
 app.use('/api/health', createHealthRouter(db));
 app.use('/api', createAuthRouter(db));
-app.use('/api', createDevicesRouter());
+const stations = createStationReader();
+app.use('/api', createDevicesRouter(stations));
+app.use('/api', createReleaseRouter(db, stations));
 app.use('/api', createProfileRouter(db));
 app.use('/api', createAdminRouter(db));
 app.use(errorHandler);

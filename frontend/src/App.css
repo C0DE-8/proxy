@@ -153,3 +153,124 @@ dd { text-align: right; font-weight: 600 }
   .create-worker-form, .worker-editor { display: flex; flex-direction: column; align-items: stretch }
   .pagination button { padding: 7px }
 }
+
+.station-name { overflow-wrap: anywhere; color: var(--muted); font-size: 14px }
+.pricing, .account-filter, .calculation { display: flex; align-items: center; gap: 12px }
+.pricing { justify-content: space-between }
+.account-filter { margin-top: 20px }
+.account-filter select { min-width: 0; max-width: 100%; font: inherit; padding: 10px; color: inherit; background: white; border: 1px solid var(--line); border-radius: 10px }
+.calculation { flex-wrap: wrap }
+.calculation input { width: 110px; padding: 10px }
+.calculation strong { font-size: 21px; color: var(--green) }
+.pricing > div .calculation { margin-top: 14px }
+.pricing form { flex-shrink: 0 }
+.pricing .calculation button { margin: 0 }
+.waiting { color: #915608; background: #fff3ce }
+.status { text-transform: capitalize }
+.metric-card, .metric-card span { min-width: 0; overflow-wrap: anywhere }
+@media (max-width: 760px) {
+  .pricing { align-items: stretch; flex-direction: column; gap: 22px }
+  nav button svg { display: none }
+  .metric-card strong { font-size: clamp(16px, 4vw, 22px) }
+  .modal-panel { padding: 18px }
+  .modal-actions { flex-wrap: wrap }
+}
+
+.station-tools, .station-filters, .station-banner, .station-controls, .station-identity > div,
+.station-identity p, .inventory-head, .bank-options, .bank-head, .charge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.station-tools, .inventory-head, .bank-head { justify-content: space-between }
+.station-tools { margin: 26px 0 18px }
+.station-tools input { min-width: 315px; padding-block: 10px; font-size: 14px }
+.station-filters { gap: 4px; padding: 4px; border-radius: 12px; background: #e5eeea }
+.station-filters button { background: transparent; color: #4a645c; padding: 6px 14px; font-size: 14px; gap: 8px }
+.station-filters button:hover, .station-filters button[aria-pressed=true] {
+  background: white; color: var(--green); box-shadow: 0 2px 5px #12362912
+}
+.station-filters span, .inventory h2 span {
+  border-radius: 20px; padding: 1px 7px; font-size: 12px; background: #d6e6df; color: #36564b;
+}
+.station-filters [aria-pressed=true] span, .inventory h2 span { background: #d9f7e8; color: #076d50 }
+.station-card {
+  margin-bottom: 18px; background: white; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 5px 18px #122e2808, 0 0 0 1px #dce6e1;
+}
+.station-banner {
+  padding: 28px; gap: 20px; color: #fff;
+  background: radial-gradient(#b3efda18 .8px, transparent 1px) center / 16px 16px,
+    linear-gradient(115deg, #093931, #075b48);
+}
+.station-symbol {
+  display: grid; place-items: center; flex: none; width: 58px; height: 66px;
+  background: #baffab16; border: 1px solid #a0fabe45; border-radius: 15px; color: #bcff99;
+}
+.station-identity { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.station-identity > div, .station-controls { flex-wrap: wrap; gap: 8px }
+.station-identity .status { font-size: 12px; padding: 2px 9px }
+.station-identity .active { background: #a2ffc626; color: #a6ffca }
+.device-id { font-size: 13px; color: #cbebe1; letter-spacing: .055em; font-weight: 600 }
+.station-identity h2 { margin: 7px 0; font-size: 23px; letter-spacing: -.02em }
+.station-identity p { align-items: baseline; gap: 6px; font-size: 14px; color: #d3ede5 }
+.station-identity p svg { align-self: flex-start; margin-top: 3px }
+.station-controls button { color: white; font-size: 14px; background: #ffffff0e; border: 1px solid #ffffff47; padding: 9px 12px }
+.station-controls button:hover, .station-controls button[aria-expanded=true] { background: #ffffff21 }
+.station-controls button:last-child[aria-label][aria-expanded=true] svg { transform: rotate(180deg) }
+.station-meta { margin: 0; padding: 20px 28px; background: #f6faf8; display: grid; grid-template-columns: repeat(3,1fr); gap: 16px }
+.station-meta div { display: block; padding: 0; border: none; min-width: 0 }
+.station-meta dt { font-size: 13px }
+.station-meta dd { text-align: left; overflow-wrap: anywhere; margin-top: 3px }
+.inventory, .offline-note { padding: 28px }
+.inventory-head { margin-bottom: 20px }
+.inventory h2 span { display: inline-block; font-size: 15px; vertical-align: 2px; padding: 3px 9px; margin-left: 4px }
+.inventory-head p, .bank-note, .offline-note { color: var(--muted); font-size: 14px }
+.bank-options { gap: 20px; color: var(--muted); font-size: 14px }
+.bank-options strong { color: #0b5945; font-size: 18px }
+.bank-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px }
+.bank { border-radius: 14px; padding: 18px; background: #f5f7f6; border: 1px solid var(--line) }
+.bank.ready { background: linear-gradient(#f6fcf9, white); border-color: #cce5da }
+.bank-head { gap: 4px }
+.bank-head .status { padding: 3px 9px; font-size: 12px }
+.bank small { margin: 6px 0; overflow-wrap: anywhere; display: block; font-variant-numeric: tabular-nums }
+.charge { font-size: 26px; font-weight: 650; letter-spacing: -.03em; margin-top: 18px }
+.cell { width: 54px; height: 25px; padding: 3px; border-radius: 6px; border: 2px solid #04865f; position: relative }
+.cell::after { content: ''; position: absolute; top: 5px; right: -6px; width: 3px; height: 11px; background: #04865f; border-radius: 0 3px 3px 0 }
+.cell i { display: block; height: 100%; background: repeating-linear-gradient(to right, #0aae76 0 9px, transparent 9px 11px); border-radius: 2px }
+.bank button { margin-top: 18px; width: 100%; padding: 9px; font-size: 14px }
+.bank-note { margin-top: 18px }
+@media (max-width: 960px) {
+  .bank-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .station-symbol { display: none }
+  .station-controls { max-width: 200px; justify-content: flex-end }
+}
+@media (max-width: 760px) {
+  .station-tools, .station-banner, .inventory-head { flex-direction: column; align-items: stretch }
+  .station-tools { margin: 18px 0 14px }
+  .station-tools input { min-width: 0; padding-right: 10px }
+  .station-filters button { padding: 7px 2px; flex: 1; font-size: 13px; gap: 4px; white-space: nowrap }
+  .station-filters button:first-child { flex: 1.25 }
+  .station-filters span { padding-inline: 5px }
+  .station-banner, .inventory, .station-meta { padding: 16px }
+  .station-banner { gap: 14px }
+  .station-identity h2, .inventory h2 { font-size: 19px }
+  .station-controls { justify-content: space-between; max-width: none }
+  .station-controls button { padding: 7px 10px; font-size: 13px }
+  .station-meta { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .bank-options { justify-content: space-between; gap: 4px }
+  .bank-options button { padding: 7px 9px; font-size: 13px }
+  .bank-grid { gap: 10px }
+  .bank { padding: 12px }
+  .bank-head { font-size: 14px; flex-wrap: wrap }
+  .bank-head .status { padding: 2px 6px; font-size: 11px }
+  .charge { font-size: 21px; margin-top: 12px }
+  .cell { width: 43px; height: 22px }
+  .cell::after { top: 4px }
+  .bank small { font-size: 12px }
+}
+@media (max-width: 355px) {
+  .bank { padding: 8px }
+  .charge { font-size: 18px }
+  .station-filters button { font-size: 12px }
+}

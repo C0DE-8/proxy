@@ -3,6 +3,7 @@ import { getMe, logout } from './api/auth.api.js'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage.jsx'
 import LoginPage from './pages/auth/LoginPage.jsx'
 import ProfilePage from './pages/profile/ProfilePage.jsx'
+import Releases from './pages/Releases.jsx'
 import Devices from './pages/Devices.jsx'
 import DashboardLayout from './components/layout/DashboardLayout.jsx'
 import './App.css'
@@ -47,7 +48,8 @@ export default function App() {
     <DashboardLayout user={user} view={current} onNavigate={setView} onLogout={handleLogout}>
       {error && <p role="alert">{error}</p>}
       {current === 'Workers' && user.role === 'admin' && <AdminDashboardPage />}
-      {current === 'Devices' && <Devices />}
+      {current === 'Devices' && <Devices user={user} onHistory={() => setView('Releases')} />}
+      {current === 'Releases' && <Releases user={user} />}
       {current === 'Profile' && <ProfilePage user={user} onProfileUpdated={setUser} />}
     </DashboardLayout>
   )

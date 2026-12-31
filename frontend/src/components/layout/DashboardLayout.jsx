@@ -1,14 +1,14 @@
-import { LogOut, UserRound, Users, Server } from 'lucide-react'
+import { LogOut, UserRound, Users, Server, ReceiptText } from 'lucide-react'
 
 export default function DashboardLayout({ user, view, onNavigate, onLogout, children }) {
-  const tabs = user.role === 'admin' ? ['Workers', 'Devices', 'Profile'] : ['Devices', 'Profile']
+  const tabs = user.role === 'admin' ? ['Workers', 'Devices', 'Releases', 'Profile'] : ['Devices', 'Releases', 'Profile']
   return (
     <div className="workspace">
       <header>
         <div className="brand"><img src="/favicon.svg" width="36" alt="" />Site Proxy</div>
         <nav>
           {tabs.map(tab => {
-            const Icon = { Workers: Users, Devices: Server, Profile: UserRound }[tab]
+            const Icon = { Workers: Users, Devices: Server, Releases: ReceiptText, Profile: UserRound }[tab]
             return <button key={tab} aria-current={tab === view ? 'page' : undefined} onClick={() => onNavigate(tab)}><Icon size={17} />{tab}</button>
           })}
         </nav>

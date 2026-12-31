@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { readFile } from 'node:fs/promises';
 import mysql from 'mysql2/promise';
 import { createServerConnection, getDatabaseConfig } from '../config/database.js';
 
@@ -48,6 +49,10 @@ try {
     await databaseConnection.query('ALTER TABLE users ADD COLUMN last_seen_at DATETIME NULL');
   }
 
+  const releases = await readFile(new URL('../sql/releases.sql', import.meta.url), 'utf8');
+  for (const sql of releases.split(';').filter(statement => statement.trim())) {
+    await databaseConnection.query(sql);
+  }
   console.log('Migration complete.');
 } catch (error) {
   console.error('Migration failed:', error.code || error.message);

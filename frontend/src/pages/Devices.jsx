@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Server, RefreshCw, Search, Wifi, WifiOff, ChevronRight } from 'lucide-react'
+import { RefreshCw, Search } from 'lucide-react'
 import { requestJson } from '../api/http.client.js'
+import StationCard from '../components/StationCard.jsx'
 import AlertMessage from '../components/common/AlertMessage.jsx'
-import Modal from '../components/common/Modal.jsx'
 
-const date = value => value ? new Date(value).toLocaleString() : 'Never'
 const size = 10
 
-export default function Devices() {
+export default function Devices({ user, onHistory }) {
+  const [expanded, setExpanded] = useState()
   const [devices, setDevices] = useState(null)
   const [version, setVersion] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -15,7 +15,6 @@ export default function Devices() {
   const [filter, setFilter] = useState('All stations')
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(0)
-  const [detail, setDetail] = useState(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -33,7 +32,6 @@ export default function Devices() {
   }, [version])
 
   function refresh() {
-    setPage(0)
     setError('')
     setLoading(true)
     setVersion(version + 1)
@@ -41,11 +39,14 @@ export default function Devices() {
 
   const rows = devices || []
   const online = rows.filter(d => d.online).length
-  const counts = [['All stations', rows.length, Server], ['Online', online, Wifi], ['Offline', rows.length - online, WifiOff]]
+  const counts = [['All stations', rows.length], ['Online', online], ['Offline', rows.length - online]]
   const matches = rows.filter(d =>
     (filter === 'All stations' || d.online === (filter === 'Online')) &&
     [d.device, d.id, d.imei, d.iccid, d.venue, d.address, d.agent].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
-  const start = page * size
+  const current = Math.min(page, Math.max(0, Math.ceil(matches.length / size) - 1))
+  const start = current * size
+  const visible = matches.slice(start, start + size)
+  const selected = expanded === null ? null : visible.find(d => d.id === expanded) || visible.find(d => d.online) || visible[0]
 
   return (
     <>
@@ -57,51 +58,32 @@ export default function Devices() {
       )}
       {!devices && loading && <p className="loading" role="status">Loading Site A stations…</p>}
       {devices && <>
-        <section className="metric-grid" aria-label="Filter stations by status">
-          {counts.map(([label, count, Icon]) =>
-            <button className="metric-card" key={label} aria-pressed={filter === label} onClick={() => { setFilter(label); setPage(0) }}>
-              <Icon size={22}/><span>{label}<strong>{count}</strong></span>
-            </button>)}
-        </section>
-        <section className="dashboard-section" aria-busy={loading}>
-          <div className="section-heading">
-            <h2>Station list</h2>
-            <div className="field">
-              <Search size={17}/>
-              <input aria-label="Search stations" type="search" placeholder="Search ID, IMEI, venue or agent" value={search}
-                onChange={event => { setSearch(event.target.value); setPage(0) }}/>
-            </div>
+        <div className="station-tools">
+          <div className="station-filters" role="group" aria-label="Filter stations">
+            {counts.map(([label, count]) =>
+              <button key={label} aria-pressed={filter === label}
+                onClick={() => { setFilter(label); setPage(0); setExpanded(undefined) }}>
+                {label}<span>{count}</span>
+              </button>)}
           </div>
-          <div className="worker-table-wrap">
-            <table>
-              <thead><tr><th>Device ID</th><th>Status</th><th>Venue</th><th>Last online</th><th>Available</th><th>Empty</th><th>Details</th></tr></thead>
-              <tbody>{matches.slice(start, start + size).map(d => (
-                <tr key={d.id}>
-                  <td><button className="text-button" onClick={() => setDetail(d)}>{d.device}</button></td>
-                  <td><span className={d.online ? 'status active' : 'status disabled'}>{d.online ? 'Online' : 'Offline'}</span></td>
-                  <td>{d.venue || 'Unassigned'}<small>{d.address}</small></td>
-                  <td>{date(d.lastOnline)}</td><td>{d.available ?? '—'}</td><td>{d.empty ?? '—'}</td>
-                  <td><button className="text-button" onClick={() => setDetail(d)}>View <ChevronRight size={15}/></button></td>
-                </tr>
-              ))}</tbody>
-            </table>
+          <div className="field">
+            <Search size={17}/>
+            <input aria-label="Search stations" type="search" placeholder="Search ID, IMEI, venue or agent" value={search}
+              onChange={event => { setSearch(event.target.value); setPage(0); setExpanded(undefined) }}/>
           </div>
-          {!matches.length && <p className="empty-state">{rows.length ? 'No stations match these filters.' : 'No stations on Site A.'}</p>}
-          <div className="pagination">
-            <span>{matches.length ? start + 1 : 0}–{Math.min(start + size, matches.length)} of {matches.length}</span>
-            <button className="secondary-button" disabled={!page} onClick={() => setPage(page - 1)}>Previous</button>
-            <button className="secondary-button" disabled={start + size >= matches.length} onClick={() => setPage(page + 1)}>Next</button>
-          </div>
-        </section>
+        </div>
+        {visible.map(d => (
+          <StationCard key={d.id} station={d} user={user} expanded={selected?.id === d.id}
+            onToggle={() => setExpanded(selected?.id === d.id ? null : d.id)}
+            disabled={loading || !!error} onRefresh={refresh} onHistory={onHistory}/>
+        ))}
+        {!matches.length && <p className="empty-state">{rows.length ? 'No stations match these filters.' : 'No stations on Site A.'}</p>}
+        {matches.length > size && <div className="pagination">
+          <span>{start + 1}–{Math.min(start + size, matches.length)} of {matches.length}</span>
+          <button className="secondary-button" disabled={!current} onClick={() => setPage(current - 1)}>Previous</button>
+          <button className="secondary-button" disabled={start + size >= matches.length} onClick={() => setPage(current + 1)}>Next</button>
+        </div>}
       </>}
-      <Modal open={!!detail} title="Station details" onClose={() => setDetail(null)}>
-        {detail && <dl>{Object.entries({
-          'Device ID': detail.device, 'IMEI / SN': detail.imei, ICCID: detail.iccid,
-          Status: detail.online ? 'Online' : 'Offline', 'Last online': date(detail.lastOnline),
-          Venue: detail.venue, Address: detail.address, Agent: detail.agent,
-          Slots: detail.slots, Available: detail.available, Empty: detail.empty, Created: detail.created,
-        }).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value === 0 ? 0 : value || '—'}</dd></div>)}</dl>}
-      </Modal>
     </>
   )
 }

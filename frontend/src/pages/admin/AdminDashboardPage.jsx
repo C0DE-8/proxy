@@ -100,7 +100,7 @@ function AdminDashboardPage() {
         <div>
           <p className="section-kicker">New account</p>
           <h2>Add a worker</h2>
-          <p>Create credentials for read-only access to Site A stations.</p>
+          <p>Workers can view stations and release one power bank at a time.</p>
         </div>
         <WorkerCreateForm
           username={username}
